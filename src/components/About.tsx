@@ -107,27 +107,59 @@ export default function About() {
               </motion.div>
             </motion.div>
 
-            {/* Text below photo */}
-            <div>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+            {/* Personal Details */}
+            <div className="flex flex-col gap-8">
+              <div>
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="text-xs uppercase tracking-[0.4em] text-[#f97316] font-body mb-4"
+                >
+                  Personal Profile
+                </motion.p>
+                <motion.h3
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 }}
+                  className="text-3xl md:text-4xl font-heading font-bold text-white mb-2"
+                >
+                  Charles Kimku
+                </motion.h3>
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 }}
+                  className="text-gray-500 font-body italic"
+                >
+                  "Membangun solusi cerdas dari Papua Tengah."
+                </motion.p>
+              </div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                className="text-xs uppercase tracking-[0.4em] text-[#f97316] font-body mb-4"
+                transition={{ delay: 0.3 }}
+                className="space-y-5 border-l-2 border-[#f97316]/30 pl-6"
               >
-                The Story So Far
-              </motion.p>
-              <motion.h3
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-                className="text-xl md:text-2xl font-heading font-bold text-gray-500 leading-relaxed"
-              >
-                Saya seorang mahasiswa IT asal Papua Tengah yang mendedikasikan
-                diri pada pengembangan produk digital berbasis AI yang visualnya
-                memukau dan solutif bagi dunia kerja.
-              </motion.h3>
+                {[
+                  { label: "Status", value: "Mahasiswa IT" },
+                  { label: "Lahir", value: "Papua Tengah, Indonesia" },
+                  { label: "Background", value: "AI & Web Development" },
+                ].map((item, idx) => (
+                  <div key={idx} className="group cursor-default">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#555] group-hover:text-[#f97316] transition-colors duration-300">
+                      {item.label}
+                    </p>
+                    <p className="text-gray-300 font-body font-medium text-lg">
+                      {item.value}
+                    </p>
+                  </div>
+                ))}
+              </motion.div>
             </div>
           </div>
 

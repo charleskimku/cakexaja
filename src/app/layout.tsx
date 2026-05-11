@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import SocialBubbles from "@/components/SocialBubbles";
 
 export const metadata: Metadata = {
   title: "https.paceaja",
@@ -16,6 +17,7 @@ export default function RootLayout({
     <html lang="id" className="h-full antialiased">
       <body className="min-h-full bg-black text-white">
         {children}
+        <SocialBubbles />
       </body>
     </html>
   );
